@@ -1,4 +1,4 @@
-1. Terraform – one-line memory notes
+# 1. Terraform – one-line memory notes
 Concept	Easy memory explanation
 Terraform	Infrastructure as Code (IaC) tool used to create and manage cloud infrastructure.
 IaC	Manage infrastructure through configuration files instead of creating everything manually.
@@ -18,7 +18,7 @@ Drift	Difference between actual infrastructure and the configuration/state Terra
 Idempotency	Repeatedly applying the same configuration should not create unnecessary changes.
 Dependency	Defines which resource must be created before another resource.
 Lifecycle	Controls resource behaviour during creation, update and destruction.
-2. Terraform commands – remember the differences
+# 2. Terraform commands – remember the differences
 This is particularly important for interviews.
 Command	Purpose	Simple explanation
 terraform init	Initialize	Downloads providers and initializes backend.
@@ -34,7 +34,7 @@ terraform refresh	Refresh	Legacy command to refresh state; prefer a refresh-only
 terraform destroy	Cleanup	Destroys managed infrastructure.
 terraform providers	Provider details	Shows provider requirements and dependencies.
 terraform force-unlock	Unlock	Manually removes a state lock when you have verified no operation is running.
-Most important command differences
+# Most important command differences
 1. init vs validate
 - init: Prepares the working directory and downloads required providers.
 - validate: Checks whether Terraform configuration is structurally valid.
@@ -49,7 +49,7 @@ Most important command differences
 - destroy: Removes managed infrastructure.
 3. Terraform state file – very important interview topic
 Must know
-What is Terraform state?
+# What is Terraform state?
 Terraform state is a JSON file that maintains the mapping between your Terraform configuration and the real infrastructure created in AWS.
 
 For example:
@@ -72,7 +72,7 @@ After a successful apply, Terraform records details such as:
 - AMI ID
 - Instance type
 - Other tracked attributes
-When does the state file get created?
+# When does the state file get created?
 For your local backend project:
 1. You create Terraform configuration files.
 2. You run terraform init.
@@ -84,18 +84,18 @@ The state file is generally created when Terraform first needs to persist state,
 Why is the state file important?
 Without state, Terraform would not have its normal record of which real-world resources it manages.
 
-Think of it like this:
+# Think of it like this:
 - resource.tf = What I want.
 - AWS = What actually exists.
 - terraform.tfstate = Terraform's record of what it manages.
-What is inside the state file?
+# What is inside the state file?
 It can contain:
 - Resource IDs
 - Resource attributes
 - Provider information
 - Resource dependencies
 - Outputs and other infrastructure metadata
-Security warning
+# Security warning
 State files can contain sensitive values, including passwords, tokens or other secrets. Never commit them to a public GitHub repository.
 4. What is Terraform state locking?
 Imagine two developers are working on the same Terraform project.
@@ -104,7 +104,7 @@ Imagine two developers are working on the same Terraform project.
 - Both operations attempt to modify the same infrastructure and state.
 This can cause conflicting updates or state corruption.
 
-State locking prevents concurrent operations from modifying the same state simultaneously.
+# State locking prevents concurrent operations from modifying the same state simultaneously.
 How does state locking work?
 Developer A
 
@@ -123,12 +123,12 @@ Lock released
 Another operation can proceed.
 
 
-Why does state locking happen?
+# Why does state locking happen?
 - Prevents simultaneous state modifications.
 - Avoids conflicting Terraform operations.
 - Protects state consistency.
 - Reduces the risk of state corruption.
-Where does state locking happen?
+# Where does state locking happen?
 It depends on the backend.
 Backend	Locking
 Local backend	Uses local filesystem locking.
@@ -145,7 +145,7 @@ terraform {
 }
 
 
-The bucket must already exist and the IAM permissions must allow the necessary state and lockfile operations.
+# The bucket must already exist and the IAM permissions must allow the necessary state and lockfile operations.
 
 Interview answer:
 
@@ -181,7 +181,7 @@ terraform-project/
 - README.md – Project documentation.
 - .gitignore – Prevents unnecessary or sensitive files from being committed.
 - .terraform.lock.hcl – Locks provider dependency selections and checksums.
-6. Your actual troubleshooting experience
+# 6. Your actual troubleshooting experience
 This is where you can demonstrate hands-on knowledge rather than just theoretical knowledge.
 Error you faced	Root cause	What you learned
 terraform valiadate	Command spelling mistake	Correct command is terraform validate.
@@ -192,7 +192,7 @@ AWS command not recognized	AWS CLI not installed or not in PATH	Install/configur
 UnauthorizedOperation	IAM user lacked EC2 permissions	Check IAM policies and required permissions.
 GitHub secret scanning blocked push	AWS keys committed in Git history	Remove secrets from files and history, rotate exposed credentials.
 Repository not found	Wrong URL or repository not created/accessible	Verify repository URL and access permissions.
-How to explain these issues
+# How to explain these issues
 Question: Have you faced any Terraform errors?
 
 Answer:
@@ -200,7 +200,7 @@ Answer:
 "Yes. During my AWS EC2 provisioning project, I faced provider configuration and AWS authentication issues. Initially, Terraform reported an invalid provider configuration because the AWS provider block was missing. After configuring the provider, I faced an invalid security token error, which indicated an authentication problem. Later, I encountered an UnauthorizedOperation error because the IAM user did not have the required EC2 RunInstances permission. I investigated the errors separately and resolved the configuration and permission issues before successfully provisioning the EC2 instance."
 
 This is a good example of practical troubleshooting.
-7. What does a 3-year experienced Terraform/AWS DevOps engineer need to know?
+# 7. What does a 3-year experienced Terraform/AWS DevOps engineer need to know?
 An interviewer generally expects more than knowing terraform init, plan and apply.
 
 Here are the areas you should prepare.
@@ -239,7 +239,7 @@ Started
 - State migration and drift troubleshooting
 - IAM roles and secrets management
 
-8. Interview questions – test yourself
+# 8. Interview questions – test yourself
 Try answering these without looking at the notes.
 Terraform mock interview
 1 / 7
@@ -247,10 +247,10 @@ Terraform mock interview
 What is the difference between terraform plan and terraform apply?
 Reveal answerPreviousNext question
 
-9. How to describe your experience honestly
+# 9. How to describe your experience honestly
 You have now completed one real AWS EC2 provisioning exercise and troubleshooting workflow. That is a useful foundation, but one practice project alone does not establish three years of production Terraform experience.
 
-You can say:
+# You can say:
 "I have hands-on experience working with AWS infrastructure and DevOps activities. I recently worked on an EC2 provisioning project using Terraform, where I configured the AWS provider, defined infrastructure resources, executed Terraform workflows and troubleshot provider authentication and IAM permission issues. I also worked on documenting the project and managing the code using Git and GitHub. I am currently strengthening my Terraform skills in state management, modules and CI/CD automation."
 
 For your overall experience, describe the actual work you have performed at ABL separately from your personal practice projects. Do not claim production Terraform deployments or remote-state administration unless you have actually done them.
@@ -262,6 +262,7 @@ Project 02: Terraform AWS VPC + Public Subnet + Security Group + EC2
 That will help you explain:
 - How VPC networking works.
 - How EC2 gets internet access.
+- 
 - How Security Groups control traffic.
 - How Terraform dependencies work.
 - How to use variables and outputs.
